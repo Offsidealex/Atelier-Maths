@@ -47,6 +47,7 @@ function refresh() {
   }
 }
 function setProgram(text, name) {
+  detachProgramme();
   code.value = text;
   code.setSelectionRange(0, 0);
   $('filename').textContent = name;
@@ -152,8 +153,11 @@ $('file').onchange = async () => {
   const file = $('file').files[0];
   $('file').value = '';
   if (!file || !allowReplace()) return;
+  const version = editorVersion;
   try {
-    setProgram(await file.text(), file.name);
+    const contents = await file.text();
+    if (editorVersion !== version) return;
+    setProgram(contents, file.name);
     code.focus();
   } catch {
     append('Impossible de lire ce fichier.\n', true);

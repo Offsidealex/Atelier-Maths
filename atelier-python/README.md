@@ -22,3 +22,9 @@ Le bouton **Arrêter** permet d’interrompre un programme, par exemple en cas d
 Les modules standard comme `math`, `random` et `statistics` sont disponibles. Pyodide charge automatiquement les bibliothèques compatibles incluses dans sa distribution, comme NumPy et SymPy.
 
 Le menu **Exemples** propose un premier programme, une boucle `for`, une saisie avec `input()` et un calcul de moyenne avec NumPy.
+
+## Mes programmes
+
+Ouvre **Mes programmes**, donne un nom à ton fichier, puis clique sur **Enregistrer une copie**. Tu retrouveras ce programme en te connectant avec le même compte, y compris depuis un autre poste.
+
+Clique sur son nom pour l’ouvrir. Après modification, **Mettre à jour** enregistre la nouvelle version. **Enregistrer une copie** permet de conserver une deuxième version sous un autre nom.

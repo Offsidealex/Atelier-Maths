@@ -13,6 +13,7 @@ function renderSession(session) {
   $('login').hidden = Boolean(userId);
   logoutButton.hidden = !userId;
   if (!userId) loginStatus.textContent = '';
+  resetProgrammes();
   switchDraft(userId);
 }
 

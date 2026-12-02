@@ -7,6 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
 <script src="auth-config.js" defer></script>
 <script src="app.js" defer></script>
+<script src="programmes.js" defer></script>
 <script src="auth.js" defer></script>
 </head>
 <body>
@@ -27,6 +28,14 @@
 <span class="divider"></span><button id="new">Nouveau</button><button id="open">Ouvrir</button><button id="save">Télécharger .py</button><input id="file" type="file" accept=".py,text/plain" hidden>
 <label class="examples">Exemples <select id="example"><option value="">Choisir…</option><option value="hello">Premier programme</option><option value="loop">Boucle for</option><option value="input">Saisie avec input()</option><option value="library">Calculs avec NumPy</option></select></label>
 </div>
+<details id="programmes" class="panel programmes">
+<summary>Mes programmes</summary>
+<div class="programmes-body">
+<form id="programme-form"><label for="programme-name">Nom du programme</label><div class="programme-actions"><input id="programme-name" required maxlength="100" placeholder="ex. exercice-1.py"><button type="submit">Enregistrer une copie</button><button type="button" id="update-programme" disabled>Mettre à jour</button></div></form>
+<p id="programme-status" role="status"></p>
+<ul id="programme-list" aria-label="Programmes enregistrés"></ul>
+</div>
+</details>
 <section class="panel editor-panel" aria-label="Éditeur Python">
 <div class="panel-bar"><div class="tab"><span class="file-icon">PY</span><span id="filename">programme.py</span></div><span class="hint">Ctrl + Entrée pour exécuter</span></div>
 <div class="editor"><pre id="numbers" aria-hidden="true"></pre><div class="code-area"><pre id="highlight" aria-hidden="true"></pre><textarea id="code" aria-label="Code Python" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div>
