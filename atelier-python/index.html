@@ -8,7 +8,7 @@
 <script src="auth-config.js" defer></script>
 <script src="app.js" defer></script>
 <script src="programmes.js" defer></script>
-<script src="auth.js?v=2" defer></script>
+<script src="auth.js?v=3" defer></script>
 </head>
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true">&gt;_</div><div><h1>Atelier Python</h1><p>Lycée Denis Diderot</p></div></div><div class="account"><span class="version">Python 3</span><button id="logout" hidden>Se déconnecter</button></div></header>
@@ -31,9 +31,9 @@
 <label class="examples">Exemples <select id="example"><option value="">Choisir…</option><option value="hello">Premier programme</option><option value="loop">Boucle for</option><option value="input">Saisie avec input()</option><option value="library">Calculs avec NumPy</option></select></label>
 </div>
 <details id="programmes" class="panel programmes">
-<summary>Mes programmes</summary>
+<summary>Mes programmes enregistrés</summary>
 <div class="programmes-body">
-<form id="programme-form"><label for="programme-name">Nom du programme</label><div class="programme-actions"><input id="programme-name" required maxlength="100" placeholder="ex. exercice-1.py"><button type="submit">Enregistrer une copie</button><button type="button" id="update-programme" disabled>Mettre à jour</button></div></form>
+<form id="programme-form"><label for="programme-name">Nom du programme</label><div class="programme-actions"><input id="programme-name" required maxlength="100" placeholder="ex. exercice-1.py"><button type="submit">Enregistrer sous…</button><button type="button" id="update-programme" disabled>Mettre à jour</button></div></form>
 <p id="programme-status" role="status"></p>
 <ul id="programme-list" aria-label="Programmes enregistrés"></ul>
 </div>
