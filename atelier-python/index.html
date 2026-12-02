@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Python · Lycée Denis Diderot</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
 <script src="auth-config.js" defer></script>
-<script src="app.js" defer></script>
-<script src="programmes.js" defer></script>
-<script src="auth.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
+<script src="programmes.js?v=4" defer></script>
+<script src="auth.js?v=4" defer></script>
 </head>
 <body>
-<header><div class="brand"><div class="logo" aria-hidden="true">&gt;_</div><div><h1>Atelier Python</h1><p>Lycée Denis Diderot</p></div></div><div class="account"><span class="version">Python 3</span><button id="logout" hidden>Se déconnecter</button></div></header>
+<header><div class="brand"><div class="logo" aria-hidden="true">&gt;_</div><div><h1>Atelier Python</h1><p>Lycée Denis Diderot</p></div></div><div class="account"><select id="theme" aria-label="Thème de l’interface"><option value="light">Clair</option><option value="dark" selected>Sombre</option><option value="slate">Bleu ardoise</option></select><span class="version">Python 3</span><button id="logout" hidden>Se déconnecter</button></div></header>
 <main id="login">
 <form id="login-form" class="panel login-card">
 <h2 id="auth-title">Connexion à l’atelier</h2>
@@ -27,17 +27,16 @@
 <main id="workbench" hidden>
 <div class="toolbar" aria-label="Actions sur le programme">
 <button id="run" class="primary" title="Exécuter (Ctrl + Entrée)">▶ Exécuter</button><button id="stop" disabled>■ Arrêter</button>
-<span class="divider"></span><button id="new">Nouveau</button><button id="open">Ouvrir</button><button id="save">Télécharger .py</button><input id="file" type="file" accept=".py,text/plain" hidden>
+<span class="divider"></span><button id="new">Nouveau</button><button id="open">Ouvrir</button><button id="save-programme"><span aria-hidden="true">💾</span> Enregistrer</button><button id="save">Télécharger .py</button><button id="my-programmes" aria-haspopup="dialog">Mes programmes</button><input id="file" type="file" accept=".py,text/plain" hidden>
 <label class="examples">Exemples <select id="example"><option value="">Choisir…</option><option value="hello">Premier programme</option><option value="loop">Boucle for</option><option value="input">Saisie avec input()</option><option value="library">Calculs avec NumPy</option></select></label>
 </div>
-<details id="programmes" class="panel programmes">
-<summary>Mes programmes enregistrés</summary>
-<div class="programmes-body">
-<form id="programme-form"><label for="programme-name">Nom du programme</label><div class="programme-actions"><input id="programme-name" required maxlength="100" placeholder="ex. exercice-1.py"><button type="submit">Enregistrer sous…</button><button type="button" id="update-programme" disabled>Mettre à jour</button></div></form>
+<p id="save-status" class="save-status" role="status"></p>
+<dialog id="programmes" class="panel programmes" aria-labelledby="programmes-title">
+<div class="programme-heading"><h2 id="programmes-title">Mes programmes</h2><form method="dialog"><button class="quiet" autofocus>Fermer</button></form></div>
 <p id="programme-status" role="status"></p>
 <ul id="programme-list" aria-label="Programmes enregistrés"></ul>
-</div>
-</details>
+<button id="copy-programme">Enregistrer une copie du programme ouvert</button>
+</dialog>
 <section class="panel editor-panel" aria-label="Éditeur Python">
 <div class="panel-bar"><div class="tab"><span class="file-icon">PY</span><span id="filename">programme.py</span></div><span class="hint">Ctrl + Entrée pour exécuter</span></div>
 <div class="editor"><pre id="numbers" aria-hidden="true"></pre><div class="code-area"><pre id="highlight" aria-hidden="true"></pre><textarea id="code" aria-label="Code Python" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div>

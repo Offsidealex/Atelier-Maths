@@ -59,7 +59,6 @@ function renderSession(session) {
   logoutButton.hidden = !userId;
   resetProgrammes();
   switchDraft(userId);
-  $('programmes').open = Boolean(userId);
 }
 
 function clearRecovery() {

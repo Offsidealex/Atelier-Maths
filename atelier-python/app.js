@@ -41,7 +41,15 @@ function refresh() {
   syncScroll();
   position();
   try {
-    if (storageKey) localStorage.setItem(storageKey, JSON.stringify({code: code.value, name: $('filename').textContent}));
+    if (storageKey) {
+      const programme = linkedProgramme && {
+        id: linkedProgramme.id,
+        revision: linkedProgramme.revision
+      };
+      localStorage.setItem(storageKey, JSON.stringify({
+        code: code.value, name: $('filename').textContent, programme
+      }));
+    }
   } catch {
     // The editor still works when browser storage is disabled.
   }
@@ -193,4 +201,8 @@ function switchDraft(userId) {
     // Restore the starter program when browser storage is unavailable.
   }
   setProgram(userId ? saved?.code ?? samples.hello : '', saved?.name ?? 'programme.py');
+  if (userId && typeof saved?.programme?.id === 'string' &&
+      Number.isInteger(saved.programme.revision) && saved.programme.revision > 0) {
+    linkProgramme({...saved.programme, name: saved.name ?? 'programme.py'});
+  }
 }

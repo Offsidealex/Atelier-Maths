@@ -28,6 +28,8 @@ Le menu **Exemples** propose un premier programme, une boucle `for`, une saisie 
 
 ## Mes programmes
 
-La rubrique **Mes programmes enregistrés** s’ouvre à la connexion. Donne un nom à ton fichier, puis clique sur **Enregistrer sous…**. Tu retrouveras ce programme en te connectant avec le même compte, y compris depuis un autre poste.
+Clique sur **💾 Enregistrer**. Au premier enregistrement, choisis un nom. Les enregistrements suivants mettent à jour le même fichier.
 
-Clique sur son nom pour l’ouvrir. Après modification, **Mettre à jour** enregistre la nouvelle version. **Enregistrer sous…** permet de conserver une deuxième version sous un autre nom.
+**Mes programmes**, à côté de **Télécharger .py**, ouvre la liste de tes sauvegardes. Clique sur un nom pour ouvrir le programme ou sur **Renommer** pour modifier son nom. Tu retrouves tes fichiers sur un autre ordinateur en te connectant avec le même compte.
+
+Le sélecteur en haut de la page permet de choisir le thème **Clair**, **Sombre** ou **Bleu ardoise**.
