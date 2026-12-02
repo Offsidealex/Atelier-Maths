@@ -24,6 +24,8 @@ Le bouton **Arrêter** permet d’interrompre un programme, par exemple en cas d
 
 Les modules standard comme `math`, `random` et `statistics` sont disponibles. Pyodide charge automatiquement les bibliothèques compatibles incluses dans sa distribution, comme NumPy et SymPy.
 
+Avec Matplotlib, appelle `plt.show()` pour afficher les figures dans la rubrique **Graphiques**, sous la console. Une figure peut contenir plusieurs sous-graphiques créés avec `plt.subplot()`.
+
 Le menu **Exemples** propose un premier programme, une boucle `for`, une saisie avec `input()` et un calcul de moyenne avec NumPy.
 
 ## Mes programmes

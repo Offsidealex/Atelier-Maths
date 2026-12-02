@@ -1,6 +1,8 @@
 const $ = id => document.getElementById(id);
 const code = $('code');
 const output = $('output');
+const plots = $('plots');
+const plotList = $('plot-list');
 const samples = {
   library: '# Calculer une moyenne avec NumPy\n\nimport numpy as np\nnotes = np.array([10, 12, 14, 16])\nprint("Moyenne :", np.mean(notes))\n',
   hello: '# Mon premier programme Python\n\nmessage = "Bonjour !"\nprint(message)\n',
@@ -74,7 +76,18 @@ function append(text, error = false) {
   if (outputSize >= outputLimit) output.append('\n… Sortie limitée à 50 000 caractères.\n');
   output.scrollTop = output.scrollHeight;
 }
+function appendPlot(png) {
+  if (plotList.childElementCount >= 12 || typeof png !== 'string' ||
+      png.length > 8000000 || !png.startsWith('iVBORw0KGgo')) return;
+  const image = document.createElement('img');
+  image.alt = 'Figure Matplotlib ' + (plotList.childElementCount + 1);
+  image.src = 'data:image/png;base64,' + png;
+  plotList.append(image);
+  plots.hidden = false;
+}
 function clear() {
+  plotList.replaceChildren();
+  plots.hidden = true;
   output.replaceChildren();
   outputSize = 0;
 }
@@ -94,10 +107,12 @@ function run() {
   try {
     const starting = !worker;
     if (starting) {
-      worker = new Worker('python-worker.js');
+      worker = new Worker('python-worker.js?v=5');
       worker.onmessage = ({data}) => {
+        if (data.type === 'plot') appendPlot(data.png);
         if (data.type === 'stdout') append(data.text);
         if (data.type === 'stderr') append(data.text, true);
+        if (data.type === 'packages') state('Chargement des bibliothèques…', true);
         if (data.type === 'ready') state('Exécution en cours…', true);
         if (data.type === 'done') state(data.failed ? 'Erreur Python' : 'Exécution terminée', false);
         if (data.type === 'startup-error') {

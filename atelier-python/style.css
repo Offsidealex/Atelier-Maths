@@ -25,3 +25,7 @@ main{max-width:1450px;margin:auto;padding:20px clamp(12px,4vw,56px) 12px}.toolba
 #programme-list:has(li:only-child) {min-height:22px}
 #my-programmes {border-color:var(--focus,#7699c8)}
 @media(max-width:640px) {.account .version {display:none}.account {flex-wrap:wrap;justify-content:flex-end}.logo {display:none}}
+
+.plots {margin-top:12px}
+#plot-list {display:grid;gap:12px;justify-items:center;padding:12px}
+#plot-list img {display:block;max-width:100%;height:auto;border-radius:4px;background:white}

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Python · Lycée Denis Diderot</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
 <script src="auth-config.js" defer></script>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 <script src="programmes.js?v=4" defer></script>
 <script src="auth.js?v=4" defer></script>
 </head>
@@ -43,6 +43,10 @@
 </section>
 <section class="panel console-panel" aria-labelledby="console-title"><div class="section-bar"><h2 id="console-title">Console</h2><button id="clear" class="quiet">Effacer</button></div><pre id="output" role="log" tabindex="0" aria-label="Sortie du programme"></pre>
 <details id="stdin"><summary>Entrées pour input()</summary><label for="inputs">Avant d’exécuter, saisis une réponse par ligne.</label><textarea id="inputs" rows="2" placeholder="Exemple : Alice"></textarea></details></section>
+<section class="panel plots" id="plots" aria-labelledby="plots-title" hidden>
+<div class="section-bar"><h2 id="plots-title">Graphiques</h2></div>
+<div id="plot-list"></div>
+</section>
 <footer><span id="status" role="status">Prêt</span><span id="position">Ligne 1, colonne 1</span></footer>
 </main>
 </body></html>
