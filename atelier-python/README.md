@@ -1,0 +1,24 @@
+# Atelier Python
+
+Un environnement de travail pour écrire et exécuter des programmes Python 3 dans le navigateur, sans installation.
+
+## Accès à l’atelier
+
+**[Ouvrir Atelier Python sur GitHub Pages](https://offsidealex.github.io/Atelier-Maths/atelier-python/)**
+
+Connecte-toi avec l’adresse e-mail et le mot de passe de ton compte élève Supabase. L’accès se fait depuis le navigateur, sans compte GitHub ni ChatGPT.
+
+## Démarrer
+
+1. Écris ton programme dans l’éditeur ou charge un fichier `.py` avec **Ouvrir**.
+2. Clique sur **Exécuter** ou utilise **Ctrl + Entrée**. La console affiche les résultats et les erreurs.
+3. Si ton programme utilise `input()`, ouvre **Entrées pour input()** et saisis une réponse par ligne avant l’exécution.
+4. Clique sur **Télécharger .py** pour garder une copie de ton travail. Le brouillon est aussi enregistré dans le navigateur.
+
+Le bouton **Arrêter** permet d’interrompre un programme, par exemple en cas de boucle infinie.
+
+## Bibliothèques et exemples
+
+Les modules standard comme `math`, `random` et `statistics` sont disponibles. Pyodide charge automatiquement les bibliothèques compatibles incluses dans sa distribution, comme NumPy et SymPy.
+
+Le menu **Exemples** propose un premier programme, une boucle `for`, une saisie avec `input()` et un calcul de moyenne avec NumPy.
