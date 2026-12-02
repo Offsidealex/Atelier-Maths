@@ -6,7 +6,10 @@ Un environnement de travail pour écrire et exécuter des programmes Python 3 da
 
 **[Ouvrir Atelier Python sur GitHub Pages](https://offsidealex.github.io/Atelier-Maths/atelier-python/)**
 
-Connecte-toi avec l’adresse e-mail et le mot de passe de ton compte élève Supabase. L’accès se fait depuis le navigateur, sans compte GitHub ni ChatGPT.
+Connecte-toi avec ton adresse e-mail et ton mot de passe. L’accès se fait depuis le navigateur, sans compte GitHub ni ChatGPT.
+
+- Pour t’inscrire, clique sur **Créer un compte** et suis le lien de confirmation reçu par e-mail si celui-ci est demandé.
+- Si tu as oublié ton mot de passe, clique sur **Mot de passe oublié**, saisis ton adresse puis ouvre le lien reçu par e-mail pour choisir un nouveau mot de passe.
 
 ## Démarrer
 

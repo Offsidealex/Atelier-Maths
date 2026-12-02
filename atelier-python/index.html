@@ -14,12 +14,14 @@
 <header><div class="brand"><div class="logo" aria-hidden="true">&gt;_</div><div><h1>Atelier Python</h1><p>Lycée Denis Diderot</p></div></div><div class="account"><span class="version">Python 3</span><button id="logout" hidden>Se déconnecter</button></div></header>
 <main id="login">
 <form id="login-form" class="panel login-card">
-<h2>Connexion à l’atelier</h2>
-<p>Connecte-toi avec ton compte élève pour accéder à l’éditeur Python.</p>
-<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required>
-<label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
+<h2 id="auth-title">Connexion à l’atelier</h2>
+<p id="auth-intro">Connecte-toi avec ton adresse e-mail et ton mot de passe.</p>
+<div id="email-field" class="auth-field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required></div>
+<div id="password-field" class="auth-field"><label for="password" id="password-label">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required></div>
+<div id="confirm-field" class="auth-field" hidden><label for="password-confirm">Confirme le mot de passe</label><input id="password-confirm" type="password" autocomplete="new-password"></div>
 <button class="primary" id="login-button" disabled>Se connecter</button>
 <p id="login-status" role="status">Chargement de la connexion…</p>
+<div class="auth-links"><button type="button" class="quiet" id="show-signup">Créer un compte</button><button type="button" class="quiet" id="show-reset">Mot de passe oublié</button><button type="button" class="quiet" id="show-login" hidden>Retour à la connexion</button></div>
 </form>
 </main>
 <main id="workbench" hidden>
