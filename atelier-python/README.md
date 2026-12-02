@@ -28,6 +28,6 @@ Le menu **Exemples** propose un premier programme, une boucle `for`, une saisie 
 
 ## Mes programmes
 
-Ouvre **Mes programmes**, donne un nom à ton fichier, puis clique sur **Enregistrer une copie**. Tu retrouveras ce programme en te connectant avec le même compte, y compris depuis un autre poste.
+La rubrique **Mes programmes enregistrés** s’ouvre à la connexion. Donne un nom à ton fichier, puis clique sur **Enregistrer sous…**. Tu retrouveras ce programme en te connectant avec le même compte, y compris depuis un autre poste.
 
-Clique sur son nom pour l’ouvrir. Après modification, **Mettre à jour** enregistre la nouvelle version. **Enregistrer une copie** permet de conserver une deuxième version sous un autre nom.
+Clique sur son nom pour l’ouvrir. Après modification, **Mettre à jour** enregistre la nouvelle version. **Enregistrer sous…** permet de conserver une deuxième version sous un autre nom.
