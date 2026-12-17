@@ -103,3 +103,26 @@ create policy atm_avatars_modif on public.atm_avatars
 -- insert into public.atm_profs (user_id)
 -- select id from auth.users where email = 'ton.adresse@exemple.fr'
 -- on conflict do nothing;
+
+-- ---------- Progression des séances (ajouté le 17/12/2026) --------------
+create table if not exists public.atm_progression (
+  user_id  uuid primary key references auth.users(id) on delete cascade,
+  run      jsonb not null check (jsonb_typeof(run) = 'object' and pg_column_size(run) < 20000),
+  maj      timestamptz not null default now()
+);
+alter table public.atm_progression enable row level security;
+revoke all on public.atm_progression from anon;
+grant select, insert, update on public.atm_progression to authenticated;
+drop policy if exists atm_progression_lecture on public.atm_progression;
+create policy atm_progression_lecture on public.atm_progression for select to authenticated
+  using (user_id = auth.uid() or public.atm_est_prof());
+drop policy if exists atm_progression_ajout on public.atm_progression;
+create policy atm_progression_ajout on public.atm_progression for insert to authenticated
+  with check (user_id = auth.uid() and exists (select 1 from public.atm_eleves e where e.user_id = auth.uid()));
+drop policy if exists atm_progression_modif on public.atm_progression;
+create policy atm_progression_modif on public.atm_progression for update to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Note : la migration « securise_fonctions_profs » (17/12/2026) a retiré l'accès anonyme
+-- à is_teacher(), est_enseignant() et teacher_delete_student(), et empêche cette dernière
+-- de supprimer un compte professeur ou un compte d'Activités mentales / Atelier Maths.

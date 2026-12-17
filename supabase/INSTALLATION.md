@@ -34,4 +34,4 @@ Remplace `avatar-prototype.html` et ajoute `prof.html` à la racine du dépôt.
 ## À savoir
 - **Toute la classe se connecte en même temps** : Supabase limite le nombre de connexions par minute. Si des élèves reçoivent des erreurs en rafale, augmente la limite dans **Authentication > Rate Limits** (« sign-ups and sign-ins »).
 - **Lecture des .xls** : la page prof charge la bibliothèque SheetJS depuis cdn.jsdelivr.net. Si le réseau du lycée la bloque, enregistre le fichier en CSV.
-- **Progression des séances** : elle reste pour l'instant dans le navigateur (prochaine étape : l'enregistrer sur le compte).
+- **Progression des séances** : enregistrée sur le compte de l'élève (table `atm_progression`), visible dans la colonne « Progression » de prof.html.

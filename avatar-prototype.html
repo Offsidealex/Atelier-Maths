@@ -338,7 +338,10 @@ body{background:#6994c6 url("data:image/webp;base64,UklGRsDCAgBXRUJQVlA4ILTCAgCQ
   let run=null, owner='', tick=0;
   const runKey=()=>getKey()+'_parcours';
   function newRun(number=1, level=0, review=[]){return {warm:0,warmHits:0,review,stats:[[0,0],[0,0],[0,0]],mistakes:[],number,level,count:0,score:0,streak:0,hits:0,left:2400,paused:false,last:null,task:null}}
-  function persistRun(){if(owner!==runKey())return;try{localStorage.setItem(owner,JSON.stringify(run))}catch{tell('Progression disponible uniquement dans cet onglet')}}
+  let lastRemote=0,remoteTimer=0;
+  function pushRun(force,keepalive){if(!student||owner!==runKey()||!run)return;clearTimeout(remoteTimer);const go=()=>{lastRemote=Date.now();api('atm_progression?on_conflict=user_id',{method:'POST',keepalive:!!keepalive,headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:student.uid,run,maj:new Date().toISOString()})}).catch(()=>tell('Progression non enregistrée en ligne (réseau) : elle sera renvoyée.'))};if(force||Date.now()-lastRemote>30000)go();else remoteTimer=setTimeout(go,30000-(Date.now()-lastRemote))}
+  function persistRun(force){if(owner!==runKey())return;try{localStorage.setItem(owner,JSON.stringify(run))}catch{tell('Progression disponible uniquement dans cet onglet')}pushRun(force)}
+  window.addEventListener('pagehide',()=>pushRun(true,true));
   function question(n,level){
     const block=Math.floor(n/10), topic=block===3?n%3:block;
     const pick=max=>1+Math.floor(Math.random()*max);
@@ -378,7 +381,7 @@ body{background:#6994c6 url("data:image/webp;base64,UklGRsDCAgBXRUJQVlA4ILTCAgCQ
     tick=setInterval(()=>{const now=Date.now(),elapsed=Math.floor((now-stamp)/1000);if(elapsed<1)return;stamp+=elapsed*1000;if(run.paused||run.count===40||!run.left||owner!==runKey())return;run.left=Math.max(0,run.left-elapsed);$('jrTime').textContent=clock();if(!run.left)drawRun();persistRun()},500);
   }
   function closeJourney(){clearInterval(tick);$('journey').hidden=true;document.querySelector('.shell').hidden=false;owner=''}
-  async function resumeProfile(){closeJourney();if(student){let found=false;try{found=await loadRemote()}catch(e){tell(e.message||'Connexion au serveur impossible');avatar={...defaults,accessories:[]}}setStep(found?7:0);if(found)openJourney();return}loadLocal();render();try{if(localStorage.getItem(getKey())&&localStorage.getItem(runKey()))openJourney()}catch{}}
+  async function resumeProfile(){closeJourney();if(student){let found=false;try{found=await loadRemote()}catch(e){tell(e.message||'Connexion au serveur impossible');avatar={...defaults,accessories:[]}}setStep(found?7:0);if(found){try{const p=await api('atm_progression?select=run&user_id=eq.'+encodeURIComponent(student.uid));if(p?.length&&p[0].run)localStorage.setItem(runKey(),JSON.stringify(p[0].run))}catch(e){}openJourney()}return}loadLocal();render();try{if(localStorage.getItem(getKey())&&localStorage.getItem(runKey()))openJourney()}catch{}}
   function clock(){return Math.floor(run.left/60)+':'+String(run.left%60).padStart(2,'0')}
   function drawRun(){
     const end=run.count===40||run.left===0,answered=!!run.last, index=Math.min(39,Math.max(0,run.count-(answered?1:0))),block=Math.floor(index/10);
@@ -405,16 +408,16 @@ body{background:#6994c6 url("data:image/webp;base64,UklGRsDCAgBXRUJQVlA4ILTCAgCQ
     const ok=Math.abs(Number(input)-run.task.value)<1e-8;const warm=run.warm<3;
     run.last={ok,input,warm};
     if(!ok && !run.mistakes.some(t=>t.label===run.task.label) && run.mistakes.length<3)run.mistakes.push({...run.task});
-    if(warm){run.warm++;if(ok)run.warmHits++;persistRun();drawRun();$('jrNext').focus();return}
+    if(warm){run.warm++;if(ok)run.warmHits++;persistRun(true);drawRun();$('jrNext').focus();return}
     const topic=run.count>=30?run.count%3:Math.floor(run.count/10);
     run.stats[topic][1]++;if(ok)run.stats[topic][0]++;
     run.count++;run.streak=ok?run.streak+1:0;
     if(ok){run.score+=10;run.hits++}
     if(run.count%10===0){run.level=Math.max(0,Math.min(2,run.level+(run.hits>=8?1:run.hits<5?-1:0)));run.hits=0}
-    persistRun();drawRun();$('jrNext').focus()};
+    persistRun(true);drawRun();$('jrNext').focus()};
   $('jrNext').onclick=()=>{if(run.count===40||!run.left)run=newRun(run.number+1,run.level,run.mistakes.slice());
-    run.last=null;run.task=nextTask();persistRun();drawRun();$('jrInput').focus()};
-  $('jrPause').onclick=()=>{run.paused=!run.paused;persistRun();drawRun()};
+    run.last=null;run.task=nextTask();persistRun(true);drawRun();$('jrInput').focus()};
+  $('jrPause').onclick=()=>{run.paused=!run.paused;persistRun(true);drawRun()};
   $('jrEdit').onclick=()=>{closeJourney();setStep(1)};
   let saving=false;
   async function enterFromCreator(){if(saving)return;if(student){saving=true;try{await saveRemote()}catch(e){tell(e.message||'Enregistrement impossible, réessaie.');return}finally{saving=false}saveLocal();$('localStatus').textContent='✅ Avatar enregistré sur ton compte';openJourney();return}if(saveLocal())openJourney()}

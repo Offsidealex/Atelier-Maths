@@ -189,7 +189,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
   });
 
   // ---------- Classes et élèves ----------
-  let classes = [], eleves = [], avatars = new Set();
+  let classes = [], eleves = [], avatars = new Set(), progres = new Map();
   async function loadClasses() {
     try {
       [classes, eleves] = await Promise.all([
@@ -197,6 +197,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
         api('atm_eleves?select=id,classe_id,identifiant,user_id,mdp_a_refaire,bloque_jusqua,active_le&order=identifiant'),
       ]);
       avatars = new Set((await api('atm_avatars?select=user_id')).map(a => a.user_id));
+      progres = new Map((await api('atm_progression?select=user_id,run,maj')).map(x => [x.user_id, x]));
       renderClasses();
     } catch (err) { $('classMsg').className = 'msg err'; $('classMsg').textContent = err.message; }
   }
@@ -205,6 +206,12 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
     if (!e.user_id) return ['', 'Non activé'];
     if (e.mdp_a_refaire) return ['warn', 'Mot de passe à refaire'];
     return ['ok', 'Activé'];
+  }
+  function suivi(e) {
+    const x = e.user_id && progres.get(e.user_id); if (!x?.run) return '—';
+    const r = x.run, fin = r.count >= 40 || r.left === 0, quand = new Date(x.maj).toLocaleDateString('fr-FR', {day: '2-digit', month: '2-digit'});
+    const reussite = r.count ? Math.round(100 * (r.score / 10) / r.count) + ' %' : '—';
+    return `Séance ${r.number ?? 1} · ${fin ? 'terminée' : (r.count ?? 0) + '/40'} · ${r.score ?? 0} pts · réussite ${reussite} <span class="counts">(${quand})</span>`;
   }
   function renderClasses() {
     const box = $('classList');
@@ -221,8 +228,8 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
           <button class="btn quiet small" data-act="print">Imprimer les fiches</button>
           <button class="btn danger small" data-act="delclass">Supprimer la classe</button>
         </div>
-        <table><thead><tr><th>Identifiant</th><th>État</th><th>Avatar</th><th></th></tr></thead><tbody>
-        ${list.map(e => { const [t, l] = etat(e); return `<tr data-eleve="${esc(e.id)}"><td class="mono">${esc(e.identifiant)}</td><td><span class="tag ${t}">${l}</span></td><td>${avatars.has(e.user_id) ? '✅' : '—'}</td>
+        <table><thead><tr><th>Identifiant</th><th>État</th><th>Avatar</th><th>Progression</th><th></th></tr></thead><tbody>
+        ${list.map(e => { const [t, l] = etat(e); return `<tr data-eleve="${esc(e.id)}"><td class="mono">${esc(e.identifiant)}</td><td><span class="tag ${t}">${l}</span></td><td>${avatars.has(e.user_id) ? '✅' : '—'}</td><td>${suivi(e)}</td>
           <td><div class="actions">${e.user_id || e.bloque_jusqua ? '<button class="btn quiet small" data-act="reset">Réinitialiser le mot de passe</button>' : ''}<button class="btn danger small" data-act="del">Supprimer</button></div></td></tr>`; }).join('')}
         </tbody></table>
         <form class="row" data-act="add" style="margin-top:12px">
