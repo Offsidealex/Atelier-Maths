@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08376f">
+<meta name="robots" content="noindex">
+<title>Atelier Maths — Espace professeur</title>
+<style>
+:root{--navy:#08376f;--navy2:#174f99;--ink:#10335e;--muted:#5b6f8c;--line:#d6e3f2;--bg:#eef5fc;--gold:#ffc93c;--ok:#1d8a5c;--warn:#b36b00;--bad:#c23b3b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(105deg,#0b2f63,var(--navy2));color:#fff;padding:14px clamp(14px,3vw,36px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:850}header h1 span{color:var(--gold)}
+header .spacer{flex:1}
+header button{background:#ffffff1f;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}
+main{max-width:1150px;margin:auto;padding:clamp(14px,3vw,32px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 8px 24px #12365614;margin-bottom:20px}
+h2{margin:0 0 6px;font-size:19px}h3{margin:0;font-size:17px}
+p.sub{margin:0 0 16px;color:var(--muted)}
+label{display:grid;gap:5px;font-size:13px;font-weight:750;color:#2a5687}
+input,select{font:inherit;padding:9px 11px;border:1px solid #acc7e5;border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--navy2);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.gold{background:var(--gold);color:#3b2a00}.btn.quiet{background:#e6f0fb;color:var(--navy)}.btn.danger{background:#fbe6e6;color:var(--bad)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{font:inherit;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.msg{min-height:1.4em;margin:10px 0 0;font-weight:650}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.note{background:#e8f3ff;border-radius:12px;padding:10px 14px;color:#24507f;font-size:14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:800;letter-spacing:.06em}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;background:#eef2f7;color:#4a5d78}
+.tag.ok{background:#dff4ea;color:var(--ok)}.tag.warn{background:#fff1d6;color:var(--warn)}.tag.bad{background:#fbe1e1;color:var(--bad)}.tag.new{background:#e2efff;color:var(--navy2)}
+.mapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.scroll thead th{position:sticky;top:0;background:#f6faff}
+.class-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.class-head .code{font-size:18px;background:#fff6d8;border:1px dashed #e0b23c;border-radius:10px;padding:3px 10px}
+.switch{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:750;color:var(--ink);cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--ok)}
+.counts{color:var(--muted);font-size:14px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+#login{max-width:420px;margin:40px auto}
+#fiches{display:none}
+@media print{
+  body{background:#fff}
+  header,main{display:none!important}
+  #fiches{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .fiche{border:1px dashed #888;padding:12px 14px;break-inside:avoid;font-size:12.5px;line-height:1.5}
+  .fiche h4{margin:0 0 6px;font-size:14px}
+  .fiche .big{font-family:ui-monospace,Consolas,monospace;font-size:18px;font-weight:800;letter-spacing:.08em}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>📐 Atelier <span>Maths</span> · Espace professeur</h1>
+  <div class="spacer"></div>
+  <span id="who"></span>
+  <button id="logout" hidden>Se déconnecter</button>
+</header>
+
+<main>
+  <section id="login" class="card">
+    <h2>Connexion professeur</h2>
+    <p class="sub">Compte Supabase enregistré dans la table des professeurs.</p>
+    <form id="loginForm" style="display:grid;gap:12px">
+      <label>Adresse e-mail <input id="email" type="email" autocomplete="username" required></label>
+      <label>Mot de passe <input id="pwd" type="password" autocomplete="current-password" required></label>
+      <button class="btn" id="loginBtn">Se connecter</button>
+      <p class="msg err" id="loginMsg"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="classes">Classes et élèves</button>
+      <button role="tab" aria-selected="false" data-tab="import">Importer une liste</button>
+    </nav>
+
+    <section id="tab-classes">
+      <div id="classList"></div>
+      <p class="msg" id="classMsg"></p>
+    </section>
+
+    <section id="tab-import" hidden>
+      <div class="card">
+        <h2>Importer les élèves</h2>
+        <p class="sub">Fichier des évaluations d'entrée (.xls, .xlsx, .ods ou .csv). Les identifiants sont calculés sur cet ordinateur.</p>
+        <div class="note">🔒 <strong>RGPD :</strong> les noms et prénoms ne quittent jamais cet ordinateur. Seuls la classe et l'identifiant (ex. DUPMA) sont envoyés dans Atelier Maths. Garde la table de correspondance que tu pourras télécharger après l'import.</div>
+        <div class="row">
+          <label>Fichier <input id="file" type="file" accept=".xls,.xlsx,.ods,.csv,.txt"></label>
+        </div>
+        <p class="msg" id="fileMsg"></p>
+        <div id="mappingBox" hidden>
+          <div class="mapping">
+            <label>Colonne « Nom » <select id="colNom"></select></label>
+            <label>Colonne « Prénom » <select id="colPrenom"></select></label>
+            <label>Colonne « Classe » <select id="colClasse"></select></label>
+            <label id="fixedClassBox">Classe pour tout le fichier <input id="fixedClass" placeholder="ex. 2TNE1" maxlength="20"></label>
+          </div>
+          <div class="scroll"><table><thead><tr><th>Nom</th><th>Prénom</th><th>Classe</th><th>Identifiant</th><th>État</th></tr></thead><tbody id="preview"></tbody></table></div>
+          <p class="counts" id="previewCounts"></p>
+          <div class="row">
+            <button class="btn gold" id="sendBtn">Envoyer dans Atelier Maths</button>
+            <button class="btn quiet" id="csvBtn" disabled>Télécharger la correspondance (CSV)</button>
+            <button class="btn quiet" id="printBtn" disabled>Imprimer les fiches de connexion</button>
+          </div>
+          <p class="msg" id="sendMsg"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="fiches"></div>
+
+<script>
+(() => {
+  'use strict';
+  const URL_SB = 'https://hxfdlujpedxuumqfewvn.supabase.co';
+  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4ZmRsdWpwZWR4dXVtcWZld3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxMjcyMzAsImV4cCI6MjA5NzcwMzIzMH0.mM0xBhLGWG3vDgE06bEla8b4BhH7v6dvZ-BWn4ZOP0Q';
+  const PAGE_ELEVE = 'offsidealex.github.io/Atelier-Maths/avatar-prototype.html';
+  const SHEETJS = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const letters = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
+  const classId = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, '').replace(/[^A-Z0-9-]/g, '').slice(0, 20);
+  const baseId = (nom, prenom) => letters(nom).slice(0, 3) + letters(prenom).slice(0, 2);
+  function newCode() {
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(6));
+    return Array.from(r, x => abc[x % abc.length]).join('');
+  }
+
+  // ---------- Session professeur ----------
+  let session = null;
+  try { session = JSON.parse(sessionStorage.getItem('atm_prof_session') || 'null'); } catch {}
+  function keep(s) { session = s ? {...s, expires_at: s.expires_at || Math.floor(Date.now()/1000) + Number(s.expires_in || 3600)} : null;
+    if (session) sessionStorage.setItem('atm_prof_session', JSON.stringify(session)); else sessionStorage.removeItem('atm_prof_session'); }
+  async function token() {
+    if (!session) throw new Error('Session expirée.');
+    if (session.expires_at * 1000 < Date.now() + 60000) {
+      const r = await fetch(URL_SB + '/auth/v1/token?grant_type=refresh_token', {method:'POST', headers:{apikey:KEY,'Content-Type':'application/json'}, body: JSON.stringify({refresh_token: session.refresh_token})});
+      if (!r.ok) { keep(null); showLogin(); throw new Error('Session expirée : reconnecte-toi.'); }
+      keep(await r.json());
+    }
+    return session.access_token;
+  }
+  async function api(path, opt = {}) {
+    const r = await fetch(URL_SB + '/rest/v1/' + path, {...opt, headers: {apikey: KEY, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json', ...(opt.headers || {})}});
+    if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch {} throw new Error('Erreur ' + r.status + (m ? ' : ' + m : '')); }
+    return r.status === 204 || r.status === 201 ? null : r.json().catch(() => null);
+  }
+  async function fn(body) {
+    const r = await fetch(URL_SB + '/functions/v1/atelier-auth', {method:'POST', headers:{apikey:KEY, Authorization:'Bearer ' + await token(), 'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    let d = {}; try { d = await r.json(); } catch {}
+    if (!r.ok || d.error) throw new Error(d.error || 'Erreur ' + r.status);
+    return d;
+  }
+
+  function showLogin() { $('login').hidden = false; $('app').hidden = true; $('logout').hidden = true; $('who').textContent = ''; }
+  async function showApp() {
+    const profs = await api('atm_profs?select=user_id');
+    if (!profs?.length) { keep(null); showLogin(); $('loginMsg').textContent = 'Ce compte n\'est pas enregistré comme professeur (table atm_profs).'; return; }
+    $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false;
+    $('who').textContent = session.user?.email || '';
+    await loadClasses();
+  }
+  $('loginForm').onsubmit = async e => {
+    e.preventDefault(); $('loginBtn').disabled = true; $('loginMsg').textContent = '';
+    try {
+      const r = await fetch(URL_SB + '/auth/v1/token?grant_type=password', {method:'POST', headers:{apikey:KEY,'Content-Type':'application/json'}, body: JSON.stringify({email: $('email').value.trim(), password: $('pwd').value})});
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(r.status === 400 ? 'Adresse ou mot de passe incorrect.' : (d.msg || d.error_description || 'Connexion impossible.'));
+      keep(d); $('pwd').value = ''; await showApp();
+    } catch (err) { $('loginMsg').textContent = err.message; } finally { $('loginBtn').disabled = false; }
+  };
+  $('logout').onclick = () => { keep(null); showLogin(); };
+
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    $('tab-classes').hidden = b.dataset.tab !== 'classes'; $('tab-import').hidden = b.dataset.tab !== 'import';
+    if (b.dataset.tab === 'classes') loadClasses();
+  });
+
+  // ---------- Classes et élèves ----------
+  let classes = [], eleves = [], avatars = new Set();
+  async function loadClasses() {
+    try {
+      [classes, eleves] = await Promise.all([
+        api('atm_classes?select=id,code,activation_ouverte&order=id'),
+        api('atm_eleves?select=id,classe_id,identifiant,user_id,mdp_a_refaire,bloque_jusqua,active_le&order=identifiant'),
+      ]);
+      avatars = new Set((await api('atm_avatars?select=user_id')).map(a => a.user_id));
+      renderClasses();
+    } catch (err) { $('classMsg').className = 'msg err'; $('classMsg').textContent = err.message; }
+  }
+  function etat(e) {
+    if (e.bloque_jusqua && new Date(e.bloque_jusqua) > new Date()) return ['bad', 'Bloqué (trop d\'essais)'];
+    if (!e.user_id) return ['', 'Non activé'];
+    if (e.mdp_a_refaire) return ['warn', 'Mot de passe à refaire'];
+    return ['ok', 'Activé'];
+  }
+  function renderClasses() {
+    const box = $('classList');
+    if (!classes.length) { box.innerHTML = '<div class="card"><h2>Aucune classe</h2><p class="sub">Commence par l\'onglet « Importer une liste ».</p></div>'; return; }
+    box.innerHTML = classes.map(c => {
+      const list = eleves.filter(e => e.classe_id === c.id), actifs = list.filter(e => e.user_id).length, av = list.filter(e => avatars.has(e.user_id)).length;
+      return `<div class="card" data-class="${esc(c.id)}">
+        <div class="class-head">
+          <h3>${esc(c.id)}</h3>
+          <span>Code classe : <span class="code mono">${esc(c.code)}</span></span>
+          <label class="switch"><input type="checkbox" data-act="toggle" ${c.activation_ouverte ? 'checked' : ''}> Première connexion ouverte</label>
+          <span class="counts">${actifs} / ${list.length} activés · ${av} avatar${av > 1 ? 's' : ''}</span>
+          <span style="flex:1"></span>
+          <button class="btn quiet small" data-act="print">Imprimer les fiches</button>
+          <button class="btn danger small" data-act="delclass">Supprimer la classe</button>
+        </div>
+        <table><thead><tr><th>Identifiant</th><th>État</th><th>Avatar</th><th></th></tr></thead><tbody>
+        ${list.map(e => { const [t, l] = etat(e); return `<tr data-eleve="${esc(e.id)}"><td class="mono">${esc(e.identifiant)}</td><td><span class="tag ${t}">${l}</span></td><td>${avatars.has(e.user_id) ? '✅' : '—'}</td>
+          <td><div class="actions">${e.user_id || e.bloque_jusqua ? '<button class="btn quiet small" data-act="reset">Réinitialiser le mot de passe</button>' : ''}<button class="btn danger small" data-act="del">Supprimer</button></div></td></tr>`; }).join('')}
+        </tbody></table>
+        <form class="row" data-act="add" style="margin-top:12px">
+          <label>Nom <input name="nom" required></label><label>Prénom <input name="prenom" required></label>
+          <button class="btn quiet">Ajouter un élève</button>
+        </form>
+      </div>`;
+    }).join('');
+  }
+  function say(t, ok = true) { $('classMsg').className = 'msg ' + (ok ? 'ok' : 'err'); $('classMsg').textContent = t; }
+  $('classList').addEventListener('change', async e => {
+    if (e.target.dataset.act !== 'toggle') return;
+    const id = e.target.closest('[data-class]').dataset.class, on = e.target.checked;
+    try { await api('atm_classes?id=eq.' + encodeURIComponent(id), {method:'PATCH', headers:{Prefer:'return=minimal'}, body: JSON.stringify({activation_ouverte: on})});
+      classes.find(c => c.id === id).activation_ouverte = on;
+      say(`${id} : première connexion ${on ? 'ouverte' : 'fermée'}.`);
+    } catch (err) { e.target.checked = !on; say(err.message, false); }
+  });
+  $('classList').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const card = b.closest('[data-class]'), cid = card.dataset.class, row = b.closest('[data-eleve]');
+    const el = row && eleves.find(x => x.id === row.dataset.eleve);
+    try {
+      if (b.dataset.act === 'reset') {
+        if (!confirm(`Réinitialiser le mot de passe de ${el.identifiant} ?\nSon avatar est conservé. Il choisira un nouveau mot de passe à sa prochaine connexion (la première connexion doit être ouverte pour sa classe).`)) return;
+        b.disabled = true; await fn({action:'reinitialiser', eleve_id: el.id}); say(`${el.identifiant} : mot de passe réinitialisé.`);
+      } else if (b.dataset.act === 'del') {
+        if (!confirm(`Supprimer définitivement ${el.identifiant} (compte et avatar) ? Cette action est irréversible.`)) return;
+        b.disabled = true; await fn({action:'supprimer', eleve_id: el.id}); say(`${el.identifiant} supprimé.`);
+      } else if (b.dataset.act === 'delclass') {
+        const list = eleves.filter(x => x.classe_id === cid);
+        if (!confirm(`Supprimer définitivement la classe ${cid}, ses ${list.length} élèves, leurs comptes et leurs avatars ? Cette action est irréversible.`)) return;
+        b.disabled = true;
+        for (const x of list) await fn({action:'supprimer', eleve_id: x.id});
+        await api('atm_classes?id=eq.' + encodeURIComponent(cid), {method:'DELETE', headers:{Prefer:'return=minimal'}});
+        say(`Classe ${cid} supprimée.`);
+      } else if (b.dataset.act === 'print') {
+        const c = classes.find(x => x.id === cid);
+        printFiches(eleves.filter(x => x.classe_id === cid).map(x => ({classe: cid, code: c.code, identifiant: x.identifiant})));
+        return;
+      }
+      await loadClasses();
+    } catch (err) { b.disabled = false; say(err.message, false); }
+  });
+  $('classList').addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target, cid = f.closest('[data-class]').dataset.class;
+    const base = baseId(f.nom.value, f.prenom.value);
+    if (!base) { say('Nom ou prénom invalide.', false); return; }
+    const taken = new Set(eleves.filter(x => x.classe_id === cid).map(x => x.identifiant));
+    let id = base, k = 1; while (taken.has(id)) id = base + (++k);
+    try {
+      await api('atm_eleves', {method:'POST', headers:{Prefer:'return=minimal'}, body: JSON.stringify({classe_id: cid, identifiant: id})});
+      say(`${f.prenom.value} ${f.nom.value} ajouté(e) en ${cid} avec l'identifiant ${id}${k > 1 ? ' (homonyme : numéro ajouté)' : ''}. Note-le sur ta table de correspondance.`);
+      await loadClasses();
+    } catch (err) { say(err.message, false); }
+  });
+
+  // ---------- Import ----------
+  let rows = [], header = [], plan = [];
+  function loadScript(src) { return new Promise((ok, ko) => { if (window.XLSX) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('Lecture des fichiers Excel indisponible (bibliothèque non chargée). Enregistre le fichier en CSV et réessaie.')); document.head.appendChild(s); }); }
+  function parseCsv(text) {
+    const first = text.split(/\r?\n/).find(l => l.trim()) || '';
+    const sep = [';', '\t', ','].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+    const out = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === sep) { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); out.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); out.push(row); }
+    return out;
+  }
+  async function readFile(file) {
+    if (/\.(csv|txt)$/i.test(file.name)) {
+      const buf = await file.arrayBuffer();
+      let text = new TextDecoder('utf-8', {fatal: false}).decode(buf);
+      if (text.includes('\uFFFD')) text = new TextDecoder('windows-1252').decode(buf);
+      return parseCsv(text.replace(/^\uFEFF/, ''));
+    }
+    await loadScript(SHEETJS);
+    const wb = XLSX.read(await file.arrayBuffer(), {type: 'array'});
+    return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header: 1, raw: false, defval: ''});
+  }
+  const norm = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  function guess(pred) { return header.findIndex(h => pred(norm(h))); }
+  $('file').onchange = async () => {
+    const f = $('file').files[0]; if (!f) return;
+    $('fileMsg').className = 'msg'; $('fileMsg').textContent = 'Lecture…'; $('sendMsg').textContent = '';
+    try {
+      const all = (await readFile(f)).map(r => r.map(c => String(c ?? '').trim())).filter(r => r.some(Boolean));
+      let h = all.slice(0, 20).findIndex(r => r.some(c => /^(nom|nom de famille|nom eleve|nom de l'eleve)$/.test(norm(c))));
+      if (h < 0) h = all.slice(0, 20).findIndex(r => r.some(c => /\bnom\b/.test(norm(c))));
+      if (h < 0) h = 0;
+      header = all[h].map((c, i) => c || 'Colonne ' + (i + 1)); rows = all.slice(h + 1);
+      const opts = '<option value="-1">—</option>' + header.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join('');
+      for (const id of ['colNom', 'colPrenom', 'colClasse']) $(id).innerHTML = opts;
+      $('colNom').value = guess(h => /^nom\b/.test(h) && !/prenom/.test(h));
+      $('colPrenom').value = guess(h => /prenom/.test(h));
+      $('colClasse').value = guess(h => /^(classe|division|groupe|structure)/.test(h));
+      $('mappingBox').hidden = false;
+      $('fileMsg').className = 'msg ok'; $('fileMsg').textContent = `${rows.length} lignes lues. Vérifie les colonnes ci-dessous.`;
+      buildPlan();
+    } catch (err) { $('fileMsg').className = 'msg err'; $('fileMsg').textContent = err.message; $('mappingBox').hidden = true; }
+  };
+  for (const id of ['colNom', 'colPrenom', 'colClasse', 'fixedClass']) $(id).addEventListener('input', buildPlan);
+  function buildPlan() {
+    const cn = +$('colNom').value, cp = +$('colPrenom').value, cc = +$('colClasse').value;
+    $('fixedClassBox').hidden = cc >= 0;
+    const fixed = classId($('fixedClass').value);
+    const used = new Map();
+    plan = [];
+    for (const r of rows) {
+      const nom = cn >= 0 ? r[cn] : '', prenom = cp >= 0 ? r[cp] : '', classe = cc >= 0 ? classId(r[cc]) : fixed;
+      const base = baseId(nom, prenom);
+      if (!nom || !base || !classe) { plan.push({nom, prenom, classe, identifiant: '', etat: 'ignored'}); continue; }
+      const set = used.get(classe) || new Set(); used.set(classe, set);
+      let id = base, k = 1; while (set.has(id)) id = base + (++k);
+      set.add(id);
+      const exists = eleves.some(e => e.classe_id === classe && e.identifiant === id);
+      plan.push({nom, prenom, classe, identifiant: id, homonyme: k > 1, etat: exists ? 'exists' : 'new'});
+    }
+    const lab = {new: ['new', 'Nouveau'], exists: ['ok', 'Déjà présent'], ignored: ['bad', 'Ignoré (incomplet)']};
+    $('preview').innerHTML = plan.map(p => `<tr><td>${esc(p.nom)}</td><td>${esc(p.prenom)}</td><td>${esc(p.classe)}</td><td class="mono">${esc(p.identifiant)}${p.homonyme ? ' <span class="tag warn">homonyme</span>' : ''}</td><td><span class="tag ${lab[p.etat][0]}">${lab[p.etat][1]}</span></td></tr>`).join('');
+    const n = plan.filter(p => p.etat === 'new').length, x = plan.filter(p => p.etat === 'exists').length, ig = plan.filter(p => p.etat === 'ignored').length;
+    const cls = [...new Set(plan.filter(p => p.classe && p.etat !== 'ignored').map(p => p.classe))];
+    $('previewCounts').textContent = `${n} nouveaux · ${x} déjà présents · ${ig} ignorés · classes : ${cls.join(', ') || '—'}`;
+    $('sendBtn').disabled = !n; $('csvBtn').disabled = $('printBtn').disabled = !(n + x);
+  }
+  $('sendBtn').onclick = async () => {
+    const todo = plan.filter(p => p.etat === 'new'); if (!todo.length) return;
+    const cls = [...new Set(todo.map(p => p.classe))], newCls = cls.filter(c => !classes.some(k => k.id === c));
+    if (!confirm(`Envoyer ${todo.length} identifiants${newCls.length ? ' et créer ' + newCls.length + ' classe(s) (' + newCls.join(', ') + ')' : ''} ?\nAucun nom ni prénom n'est envoyé.`)) return;
+    $('sendBtn').disabled = true; $('sendMsg').className = 'msg'; $('sendMsg').textContent = 'Envoi…';
+    try {
+      if (newCls.length) await api('atm_classes?on_conflict=id', {method:'POST', headers:{Prefer:'resolution=ignore-duplicates,return=minimal'}, body: JSON.stringify(newCls.map(id => ({id, code: newCode()})))});
+      await api('atm_eleves?on_conflict=classe_id,identifiant', {method:'POST', headers:{Prefer:'resolution=ignore-duplicates,return=minimal'}, body: JSON.stringify(todo.map(p => ({classe_id: p.classe, identifiant: p.identifiant})))});
+      await loadClasses(); buildPlan();
+      $('sendMsg').className = 'msg ok';
+      $('sendMsg').textContent = `✅ ${todo.length} élèves enregistrés. Télécharge la correspondance et imprime les fiches. La première connexion est fermée : ouvre-la depuis « Classes et élèves » le jour de la séance.`;
+    } catch (err) { $('sendMsg').className = 'msg err'; $('sendMsg').textContent = err.message; $('sendBtn').disabled = false; }
+  };
+  const codeOf = c => classes.find(k => k.id === c)?.code || '(après envoi)';
+  $('csvBtn').onclick = () => {
+    const lines = [['Classe', 'Code classe', 'Nom', 'Prénom', 'Identifiant'], ...plan.filter(p => p.etat !== 'ignored').map(p => [p.classe, codeOf(p.classe), p.nom, p.prenom, p.identifiant])];
+    const csv = '\uFEFF' + lines.map(l => l.map(v => /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+    a.download = 'atelier-maths-correspondance-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $('printBtn').onclick = () => printFiches(plan.filter(p => p.etat !== 'ignored').map(p => ({...p, code: codeOf(p.classe)})));
+  function printFiches(list) {
+    $('fiches').innerHTML = list.map(p => `<div class="fiche"><h4>📐 Atelier Maths — ma fiche de connexion</h4>
+      ${p.nom ? `<div>${esc(p.prenom)} ${esc(p.nom)} · ${esc(p.classe)}</div>` : `<div>Classe ${esc(p.classe)}</div>`}
+      <div>Code classe : <span class="big">${esc(p.code)}</span></div>
+      <div>Identifiant : <span class="big">${esc(p.identifiant)}</span></div>
+      <div>Adresse : ${PAGE_ELEVE}</div>
+      <div>1<sup>re</sup> connexion : tu choisis ton mot de passe (6 caractères minimum). Ne le donne à personne.</div></div>`).join('');
+    window.print();
+  }
+
+  if (session) showApp().catch(() => { keep(null); showLogin(); }); else showLogin();
+})();
+</script>
+</body>
+</html>
